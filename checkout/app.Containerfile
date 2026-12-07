@@ -12,14 +12,14 @@
 # from a context staged with `clearcutt-factory render --context-dir`, where
 # $ANNOTATIONS (comma-separated) records the base for `clearcutt-factory rebase`:
 #   annotation-manifest[linux/amd64].org.opencontainers.image.base.name=ghcr.io/northcutted/clearcutt-showcase/platform/run-go:1
-#   annotation-manifest[linux/amd64].org.opencontainers.image.base.digest=sha256:7fa460fb7b0cf41081fccfe73b9202603363ca81a2e1e7b555e0be9a981c955f
+#   annotation-manifest[linux/amd64].org.opencontainers.image.base.digest=sha256:6f035296d300b6fdf62feef5ab949c0d9b3cda85b753a940fe76352b7aad6c1f
 #   annotation-manifest[linux/arm64].org.opencontainers.image.base.name=ghcr.io/northcutted/clearcutt-showcase/platform/run-go:1
-#   annotation-manifest[linux/arm64].org.opencontainers.image.base.digest=sha256:b2fcfcebd21a1973b47e7d18253b21ede6c0830273b72a574774b906abf4db1b
+#   annotation-manifest[linux/arm64].org.opencontainers.image.base.digest=sha256:9f48a0018632d3830eea752bf2364e82ba98efa283b8d600a4c1d17a5e633fef
 
 ARG TARGETARCH
 
 # ---- build: stack go ----
-FROM --platform=$BUILDPLATFORM ghcr.io/northcutted/clearcutt-showcase/platform/build-go:1@sha256:2c0bd4e269d94bff892506f8fec0f3f481cdff824568137381cf7f7e1511f740 AS build
+FROM --platform=$BUILDPLATFORM ghcr.io/northcutted/clearcutt-showcase/platform/build-go:1@sha256:76e07302ce37e31645c4a6501cf9ffa4594c9664ee6e9035b5bd725ac530a0e3 AS build
 # never shipped; root so the steps can write /out, /src, and the caches
 USER 0
 ARG TARGETOS TARGETARCH SOURCE_DATE_EPOCH
@@ -42,7 +42,7 @@ GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w -buildid=" 
 FACTORY_EOF
 
 # ---- app ----
-FROM ghcr.io/northcutted/clearcutt-showcase/platform/run-go:1@sha256:fd03d708246875645cd55281004c322c36ec61ad8cd61ebdd26c84d51667937b
+FROM ghcr.io/northcutted/clearcutt-showcase/platform/run-go:1@sha256:ecdee23e38ca15e5bbdb971ad906878428380cb00705d39987b45eeeba49731e
 COPY --link --from=build /out/ /app/
 ENV PORT="8080"
 LABEL "org.opencontainers.image.description"="Checkout service (Go, stack go:1)"
