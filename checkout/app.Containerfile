@@ -12,9 +12,9 @@
 # from a context staged with `clearcutt-factory render --context-dir`, where
 # $ANNOTATIONS (comma-separated) records the base for `clearcutt-factory rebase`:
 #   annotation-manifest[linux/amd64].org.opencontainers.image.base.name=ghcr.io/northcutted/clearcutt-showcase/platform/run-go:1
-#   annotation-manifest[linux/amd64].org.opencontainers.image.base.digest=sha256:cb03c404400eea8f39de6de18bf27bfd833617d3a61dc0d523153e85961c6f08
+#   annotation-manifest[linux/amd64].org.opencontainers.image.base.digest=sha256:6f035296d300b6fdf62feef5ab949c0d9b3cda85b753a940fe76352b7aad6c1f
 #   annotation-manifest[linux/arm64].org.opencontainers.image.base.name=ghcr.io/northcutted/clearcutt-showcase/platform/run-go:1
-#   annotation-manifest[linux/arm64].org.opencontainers.image.base.digest=sha256:2bd0b6e55b69e802d34c91942b63101247f9baa56b41a59378858eb075643838
+#   annotation-manifest[linux/arm64].org.opencontainers.image.base.digest=sha256:9f48a0018632d3830eea752bf2364e82ba98efa283b8d600a4c1d17a5e633fef
 
 ARG TARGETARCH
 
@@ -42,7 +42,7 @@ GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w -buildid=" 
 FACTORY_EOF
 
 # ---- app ----
-FROM ghcr.io/northcutted/clearcutt-showcase/platform/run-go:1@sha256:cad20c50cbccac285607cd726b01b4941bba320034a2d0755150d45d5b31fd72
+FROM ghcr.io/northcutted/clearcutt-showcase/platform/run-go:1@sha256:ecdee23e38ca15e5bbdb971ad906878428380cb00705d39987b45eeeba49731e
 COPY --link --from=build /out/ /app/
 ENV PORT="8080"
 LABEL "org.opencontainers.image.description"="Checkout service (Go, stack go:1)"
